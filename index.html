@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questions d'entretien CAP AEPE</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container { max-width: 1000px; margin: 0 auto; }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .header p { font-size: 1.2em; opacity: 0.95; }
+        
+        .section {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .section-title {
+            font-size: 1.8em;
+            color: #667eea;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .intro-box {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .intro-box h3 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .intro-box p {
+            color: #1b5e20;
+            line-height: 1.6;
+        }
+        
+        .question-card {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border-left: 5px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .question-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .question-text {
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #2c3e50;
+            flex: 1;
+        }
+        
+        .toggle-icon {
+            font-size: 1.5em;
+            color: #667eea;
+            transition: transform 0.3s ease;
+        }
+        
+        .question-card.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+        
+        .answer-section {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .answer-section.active {
+            max-height: 1000px;
+            margin-top: 20px;
+        }
+        
+        .good-answer {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 4px solid #4caf50;
+        }
+        
+        .good-answer h4 {
+            color: #2e7d32;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .good-answer p {
+            color: #1b5e20;
+            line-height: 1.6;
+        }
+        
+        .bad-answer {
+            background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%);
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid #f44336;
+        }
+        
+        .bad-answer h4 {
+            color: #c62828;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .bad-answer p {
+            color: #b71c1c;
+            line-height: 1.6;
+        }
+        
+        .tips-box {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffe8cc 100%);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 4px solid #feca57;
+        }
+        
+        .tips-box h4 {
+            color: #f39c12;
+            margin-bottom: 10px;
+        }
+        
+        .tips-box ul {
+            margin-left: 20px;
+            color: #e67e22;
+        }
+        
+        .tips-box li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+        
+        .category-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .badge-motivation {
+            background: #e3f2fd;
+            color: #1565c0;
+        }
+        
+        .badge-competence {
+            background: #f3e5f5;
+            color: #6a1b9a;
+        }
+        
+        .badge-situation {
+            background: #fff3e0;
+            color: #e65100;
+        }
+        
+        .badge-reflexion {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+        
+        @media print {
+            body { background: white; padding: 0; }
+            .question-card { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💼 Entretien CAP AEPE</h1>
+            <p>Questions fréquentes et comment y répondre</p>
+        </div>
+
+        <div class="section">
+            <div class="intro-box">
+                <h3>📌 Comment utiliser ce guide ?</h3>
+                <p>Cliquez sur chaque question pour découvrir des exemples de bonnes réponses et les pièges à éviter. Préparez-vous en vous entraînant à répondre à voix haute !</p>
+            </div>
+        </div>
+
+        <!-- SECTION MOTIVATION -->
+        <div class="section">
+            <h2 class="section-title">🎯 Questions sur la motivation</h2>
+            
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-motivation">Motivation</span>
+                        <div class="question-text">Pourquoi avez-vous choisi le métier de la petite enfance ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"J'ai toujours été passionnée par le développement des enfants. J'ai eu l'occasion de garder mes neveux et j'ai adoré les voir progresser et apprendre chaque jour. J'aime l'idée de contribuer à leur épanouissement et de les accompagner dans leurs premières découvertes."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "J'aime les enfants" (trop vague et insuffisant)<br>
+                        • "Je n'ai pas trouvé d'autre travail" (manque de motivation)<br>
+                        • "C'est facile" (montre une méconnaissance du métier)<br>
+                        • "Pour les vacances scolaires" (mauvaise motivation)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-motivation">Motivation</span>
+                        <div class="question-text">Pourquoi voulez-vous travailler dans notre structure ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"J'ai lu votre projet pédagogique sur votre site et je suis vraiment intéressée par votre approche Montessori. De plus, les avis des parents soulignent la bienveillance de l'équipe, ce qui correspond totalement à mes valeurs. La proximité avec mon domicile me permettrait aussi d'être ponctuelle et disponible."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "C'est près de chez moi" (seul argument)<br>
+                        • "Je ne sais pas trop" (manque de préparation)<br>
+                        • Réponse générique qui pourrait s'appliquer à n'importe quelle structure<br>
+                        • Ne pas connaître la structure (nom, type, projet pédagogique)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-motivation">Motivation</span>
+                        <div class="question-text">Quels sont vos projets professionnels ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"À court terme, je souhaite valider mon CAP AEPE et acquérir de l'expérience auprès d'enfants de différents âges. À moyen terme, j'aimerais me spécialiser dans l'accompagnement des tout-petits en crèche. Je suis aussi intéressée par des formations complémentaires comme la langue des signes pour bébés."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Je ne sais pas" (manque d'ambition)<br>
+                        • "Je veux juste un travail" (pas de projection)<br>
+                        • Dire que vous voulez changer de secteur rapidement<br>
+                        • Parler uniquement d'évolution hiérarchique sans lien avec le terrain</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION COMPÉTENCES -->
+        <div class="section">
+            <h2 class="section-title">⭐ Questions sur les compétences</h2>
+            
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-competence">Compétences</span>
+                        <div class="question-text">Quelles sont vos qualités principales pour ce métier ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je suis patiente et à l'écoute, ce qui me permet de bien comprendre les besoins des enfants. Je suis aussi créative : j'aime inventer des activités d'éveil adaptées à chaque âge. Enfin, je suis rigoureuse, notamment pour l'hygiène et la sécurité qui sont essentielles dans ce métier."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• Citer des qualités sans exemples concrets<br>
+                        • "Je suis parfaite" (manque d'humilité)<br>
+                        • Qualités non pertinentes pour le métier<br>
+                        • "Je suis gentille" (trop vague et infantilisant)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-competence">Compétences</span>
+                        <div class="question-text">Avez-vous de l'expérience avec les enfants ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"J'ai fait du babysitting régulièrement pendant 2 ans pour une famille avec deux enfants de 2 et 4 ans. Je les récupérais à l'école, préparais le goûter, organisais des jeux et gérait le bain. J'ai aussi effectué un stage de 3 semaines en crèche où j'ai pu participer aux soins d'hygiène et aux activités d'éveil."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Non, aucune" sans montrer votre motivation à apprendre<br>
+                        • Inventer une expérience (risque de se faire démasquer)<br>
+                        • "J'ai des petits frères" sans préciser votre rôle<br>
+                        • Ne pas valoriser même les petites expériences</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Si vous n'avez pas d'expérience</h4>
+                        <ul>
+                            <li>Soyez honnête mais montrez votre envie d'apprendre</li>
+                            <li>Parlez de ce que vous avez appris en formation</li>
+                            <li>Mentionnez des observations ou rencontres avec des professionnels</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-competence">Compétences</span>
+                        <div class="question-text">Quels types d'activités proposeriez-vous aux enfants ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je proposerais des activités variées selon l'âge : pour les tout-petits, des jeux sensoriels avec différentes textures, de la musique, des jeux d'empilement. Pour les plus grands, des activités manuelles comme la peinture, la pâte à modeler, des jeux de construction et des histoires pour développer leur imagination et leur motricité."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Des jeux" (trop vague)<br>
+                        • Proposer des activités non adaptées à l'âge<br>
+                        • Oublier la sécurité (perles pour les bébés, etc.)<br>
+                        • Ne citer que des écrans/tablettes</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION SITUATIONS -->
+        <div class="section">
+            <h2 class="section-title">🎭 Questions de mise en situation</h2>
+            
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-situation">Situation</span>
+                        <div class="question-text">Un enfant pleure et refuse de se séparer de ses parents. Que faites-vous ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je resterais calme et bienveillante. Je proposerais à l'enfant un doudou ou un objet rassurant. J'essaierais de détourner son attention avec une activité qui l'intéresse : un jouet, un livre, une chanson. Je le rassurerais en lui disant que ses parents vont revenir. Si cela persiste, j'en parlerais avec l'équipe pour trouver une stratégie d'adaptation progressive."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Je le laisse pleurer, ça va passer" (manque d'empathie)<br>
+                        • Forcer l'enfant ou le gronder<br>
+                        • Paniquer ou montrer de l'agacement<br>
+                        • Ne pas informer les parents ou l'équipe</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-situation">Situation</span>
+                        <div class="question-text">Deux enfants se disputent un jouet. Comment réagissez-vous ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"J'interviendrais calmement en me mettant à leur hauteur. J'expliquerais qu'on peut jouer à tour de rôle et proposerais un système : 'Tu joues 5 minutes, puis c'est au tour de ton copain'. Je pourrais aussi proposer un jouet similaire ou une activité à deux pour les aider à partager. C'est l'occasion de leur apprendre le vivre-ensemble."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• Prendre le jouet sans explication<br>
+                        • Punir systématiquement<br>
+                        • Favoriser un enfant<br>
+                        • Ne pas intervenir du tout<br>
+                        • Hausser le ton ou montrer de l'énervement</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-situation">Situation</span>
+                        <div class="question-text">Un enfant refuse de manger. Comment réagissez-vous ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je ne forcerais jamais un enfant à manger. Je lui proposerais de goûter sans insister, en rendant le moment agréable. Je vérifierais s'il n'est pas malade ou fatigué. Je noterais le refus pour en informer les parents et l'équipe. Peut-être que l'enfant n'aime pas ce plat ou n'a simplement pas faim à ce moment-là."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• Forcer l'enfant à finir son assiette<br>
+                        • Le punir ou le culpabiliser<br>
+                        • "Tu ne sors pas tant que tu n'as pas mangé"<br>
+                        • Ne pas en informer les parents<br>
+                        • Donner des sucreries à la place</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-situation">Situation</span>
+                        <div class="question-text">Vous constatez qu'un enfant a de la fièvre. Que faites-vous ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je prendrais sa température pour confirmer. J'informerais immédiatement ma responsable et les parents selon le protocole de la structure. J'installerais l'enfant confortablement dans un endroit calme, je le déshababillerais légèrement et lui donnerais à boire régulièrement. Je ne donnerais aucun médicament sans autorisation écrite des parents."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• Donner un médicament sans autorisation<br>
+                        • Ne pas prendre la température<br>
+                        • Minimiser la situation<br>
+                        • Ne pas prévenir les parents<br>
+                        • Agir seul(e) sans en référer à l'équipe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION RÉFLEXION -->
+        <div class="section">
+            <h2 class="section-title">🤔 Questions de réflexion professionnelle</h2>
+            
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-reflexion">Réflexion</span>
+                        <div class="question-text">Quelles sont selon vous les qualités essentielles pour travailler en crèche ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"La patience et la bienveillance sont primordiales pour accompagner chaque enfant à son rythme. L'observation est essentielle pour comprendre les besoins de chacun. Il faut aussi savoir travailler en équipe et communiquer avec les parents. Enfin, la rigueur est indispensable pour l'hygiène et la sécurité."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• Citer uniquement "aimer les enfants"<br>
+                        • Oublier l'aspect sécurité et hygiène<br>
+                        • Ne pas mentionner le travail en équipe<br>
+                        • Donner une liste sans explications</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-reflexion">Réflexion</span>
+                        <div class="question-text">Comment gérez-vous le stress ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je reste calme et j'essaie de prioriser les tâches. Je respire profondément et je me concentre sur une chose à la fois. Si besoin, je demande de l'aide à mes collègues : le travail d'équipe est important. En dehors du travail, je fais du sport et je prends du temps pour moi, ce qui m'aide à décompresser."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Je ne stresse jamais" (peu crédible)<br>
+                        • "Je ne sais pas gérer le stress"<br>
+                        • Dire que vous pleurez ou paniquez facilement<br>
+                        • Ne pas avoir de stratégies concrètes</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-reflexion">Réflexion</span>
+                        <div class="question-text">Quels sont vos points faibles ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je suis parfois trop perfectionniste, ce qui peut me faire perdre du temps sur certaines tâches. Mais j'apprends à être plus efficace et à accepter que tout ne soit pas toujours parfait. C'est quelque chose sur lequel je travaille en stage en observant les professionnels expérimentés."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Je n'en ai pas" (manque d'honnêteté)<br>
+                        • Citer un défaut rédhibitoire : "Je n'aime pas les enfants qui crient"<br>
+                        • "Je suis toujours en retard"<br>
+                        • Ne pas montrer que vous travaillez à vous améliorer</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Astuce</h4>
+                        <ul>
+                            <li>Choisissez un défaut réel mais pas éliminatoire</li>
+                            <li>Montrez comment vous y travaillez</li>
+                            <li>Transformez-le en qualité cachée si possible</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-reflexion">Réflexion</span>
+                        <div class="question-text">Êtes-vous disponible pour travailler le samedi / faire des heures supplémentaires ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Oui, je suis flexible et disponible. Je comprends que les besoins de la structure peuvent varier. Tant que je suis prévenue à l'avance quand c'est possible, je peux m'organiser pour être disponible le samedi ou pour des heures supplémentaires occasionnelles."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Non, jamais" (manque de flexibilité)<br>
+                        • Mentir sur votre disponibilité<br>
+                        • Ne pas poser de questions sur la fréquence<br>
+                        • Accepter sans poser de limites raisonnables</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-reflexion">Réflexion</span>
+                        <div class="question-text">Comment travaillez-vous en équipe ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"J'aime travailler en équipe car on peut s'entraider et partager nos idées. Je suis à l'écoute des autres et je respecte les décisions prises collectivement. Je n'hésite pas à demander conseil aux collègues plus expérimentés et à partager mes observations. La communication est essentielle pour assurer la cohérence dans l'accompagnement des enfants."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Je préfère travailler seule"<br>
+                        • Critiquer vos anciennes équipes<br>
+                        • "Je suis leader, je préfère diriger"<br>
+                        • Ne pas mentionner la communication</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-reflexion">Réflexion</span>
+                        <div class="question-text">Que feriez-vous si vous étiez en désaccord avec un collègue sur la façon de gérer une situation ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je demanderais à en discuter calmement avec le collègue concerné, en privé et à un moment approprié. J'expliquerais mon point de vue en écoutant également le sien. Si nous ne trouvons pas de solution, je proposerais d'en parler avec notre responsable pour avoir un avis extérieur et suivre les protocoles de la structure."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "J'imposerai mon point de vue"<br>
+                        • "Je laisserai tomber pour éviter les conflits"<br>
+                        • En parler aux autres collègues plutôt qu'à la personne concernée<br>
+                        • Montrer de l'agressivité ou de l'entêtement</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION QUESTIONS SUR LA STRUCTURE -->
+        <div class="section">
+            <h2 class="section-title">🏫 Questions à poser sur la structure</h2>
+            
+            <div class="intro-box">
+                <h3>💡 Pourquoi poser des questions ?</h3>
+                <p>Poser des questions montre votre intérêt pour la structure et vous aide à savoir si elle vous convient. C'est un dialogue, pas un interrogatoire !</p>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-motivation">À poser</span>
+                        <div class="question-text">Pouvez-vous me parler du projet pédagogique de la structure ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Elle montre que vous vous intéressez à la philosophie éducative de la structure. Vous pourrez ainsi savoir si leurs valeurs correspondent aux vôtres (Montessori, Pikler, accueil classique...).</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Quels types d'activités proposez-vous aux enfants ?</li>
+                            <li>Comment organisez-vous les périodes d'adaptation ?</li>
+                            <li>Quelle place donnez-vous à l'autonomie de l'enfant ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-motivation">À poser</span>
+                        <div class="question-text">Comment se compose l'équipe ? Combien d'enfants accueillez-vous ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Cela vous permet de connaître le taux d'encadrement et l'organisation de l'équipe. Vous saurez avec qui vous travaillerez et dans quelles conditions (taille des groupes, répartition par âge...).</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Quelle est l'ancienneté moyenne de l'équipe ?</li>
+                            <li>Y a-t-il des réunions d'équipe régulières ?</li>
+                            <li>Comment se passe la collaboration entre collègues ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-competence">À poser</span>
+                        <div class="question-text">Quelles seraient mes missions au quotidien ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Vous comprendrez concrètement ce qu'on attend de vous : changes, repas, activités, ménage, accueil des parents... Cela évite les mauvaises surprises et montre que vous voulez bien faire votre travail.</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Quelle sera ma tranche d'âge de référence ?</li>
+                            <li>Aurai-je des responsabilités particulières ?</li>
+                            <li>Comment s'organise une journée type ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-competence">À poser</span>
+                        <div class="question-text">Y a-t-il un accompagnement ou un tutorat prévu ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Surtout pour un stage ou une première expérience, cette question montre que vous êtes conscient(e) d'avoir besoin d'apprendre. Elle vous renseigne aussi sur le soutien que vous recevrez.</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Y a-t-il des formations proposées en interne ?</li>
+                            <li>Puis-je observer avant de pratiquer certains gestes ?</li>
+                            <li>À qui puis-je m'adresser si j'ai des questions ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-reflexion">À poser</span>
+                        <div class="question-text">Quels sont les horaires et le planning de travail ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Question pratique essentielle pour savoir si vous pouvez vous organiser (transport, vie personnelle...). Elle montre aussi que vous êtes sérieux et que vous vous projetez dans le poste.</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Y a-t-il un roulement d'équipe ?</li>
+                            <li>Les horaires sont-ils fixes ou variables ?</li>
+                            <li>La structure est-elle ouverte les mercredis/samedis ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-reflexion">À poser</span>
+                        <div class="question-text">Quelles sont les prochaines étapes du recrutement ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Elle vous permet de savoir quand vous aurez une réponse et montre que vous êtes motivé(e) et organisé(e). C'est aussi une manière professionnelle de conclure l'entretien.</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Y aura-t-il un deuxième entretien ?</li>
+                            <li>Quand pensez-vous prendre votre décision ?</li>
+                            <li>Puis-je vous recontacter si j'ai des questions ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bad-answer">
+                <h4>❌ Questions à éviter ou à poser avec précaution :</h4>
+                <p>• Parler du salaire dès le premier entretien (attendez qu'on vous en parle ou le deuxième entretien)<br>
+                • "C'est payé combien ?" (formulez plutôt : "Pourriez-vous me préciser les conditions salariales ?")<br>
+                • "Combien de jours de congés ?" avant même d'avoir parlé du poste<br>
+                • Questions trop personnelles sur les autres employés<br>
+                • "C'est dur de travailler ici ?" (négatif)<br>
+                • Ne poser AUCUNE question (montre un désintérêt)</p>
+            </div>
+
+            <div class="good-answer">
+                <h4>✅ L'attitude à avoir quand vous posez des questions :</h4>
+                <p>• Montrez de la curiosité et de l'intérêt sincère<br>
+                • Notez les réponses si nécessaire<br>
+                • Rebondissez sur les réponses du recruteur<br>
+                • Restez professionnel et poli<br>
+                • Ne monopolisez pas la parole avec trop de questions<br>
+                • 3 à 5 questions bien choisies suffisent !</p>
+            </div>
+        </div>
+
+        <!-- SECTION QUESTIONS PRATIQUES -->
+        <div class="section">
+            <h2 class="section-title">🔧 Questions pratiques et professionnelles</h2>
+            
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-competence">Compétences</span>
+                        <div class="question-text">Que savez-vous sur les règles d'hygiène en structure petite enfance ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Le lavage des mains est primordial : avant et après chaque change, avant les repas, après être allé aux toilettes. Il faut désinfecter régulièrement les jouets et surfaces. Chaque enfant doit avoir son propre linge (doudou, tétine). Les couches doivent être changées régulièrement dans un espace dédié. Il faut aussi respecter la chaîne du froid pour les repas."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Je ne sais pas vraiment"<br>
+                        • Minimiser l'importance de l'hygiène<br>
+                        • Confondre hygiène domestique et collective<br>
+                        • Ne pas mentionner le lavage des mains</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-competence">Compétences</span>
+                        <div class="question-text">Comment assurez-vous la sécurité des enfants ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je reste toujours vigilante et ne quitte jamais les enfants des yeux. Je vérifie que l'espace de jeu est sécurisé : pas de petits objets au sol, coins protégés, jouets adaptés à l'âge. Je compte régulièrement les enfants, surtout lors des déplacements. Je connais les gestes de premiers secours et sais comment réagir en cas d'urgence."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Les enfants sont sages, pas besoin de trop surveiller"<br>
+                        • Ne pas connaître les gestes de premiers secours<br>
+                        • Penser que la sécurité est uniquement physique<br>
+                        • Oublier la sécurité affective</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-competence">Compétences</span>
+                        <div class="question-text">Comment communiquez-vous avec les parents ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je communique de façon professionnelle, bienveillante et régulière. Je fais un retour quotidien sur la journée de l'enfant : repas, sieste, activités, humeur. J'écoute les demandes des parents et les transmets à l'équipe. Je reste disponible pour répondre à leurs questions tout en respectant le cadre de la structure et le secret professionnel."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• "Je ne parle qu'aux parents si c'est grave"<br>
+                        • Juger les parents ou leurs choix éducatifs<br>
+                        • Parler d'un enfant devant d'autres parents<br>
+                        • Être trop familière ou trop distante</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-situation">Situation</span>
+                        <div class="question-text">Un parent arrive en retard plusieurs fois. Comment réagissez-vous ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Bonne réponse</h4>
+                        <p>"Je resterais professionnelle et accueillante. Je signalerais la situation à ma responsable qui est la mieux placée pour en discuter avec le parent. Si on me demande mon avis, je suggérerais un échange bienveillant pour comprendre s'il y a un problème et rappeler les horaires tout en cherchant des solutions ensemble."</p>
+                    </div>
+                    <div class="bad-answer">
+                        <h4>❌ Pièges à éviter</h4>
+                        <p>• Faire des reproches directement au parent<br>
+                        • Ne rien dire et accumuler de la frustration<br>
+                        • En parler à d'autres parents<br>
+                        • Punir l'enfant pour le comportement du parent</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CONSEILS GÉNÉRAUX -->
+        <div class="section">
+            <h2 class="section-title">💡 Conseils généraux pour l'entretien</h2>
+            
+            <div class="tips-box">
+                <h4>Avant l'entretien :</h4>
+                <ul>
+                    <li><strong>Renseignez-vous</strong> sur la structure (site web, avis, projet pédagogique)</li>
+                    <li><strong>Préparez vos réponses</strong> aux questions courantes</li>
+                    <li><strong>Relisez</strong> votre CV et lettre de motivation</li>
+                    <li><strong>Préparez des questions</strong> à poser au recruteur</li>
+                    <li><strong>Choisissez une tenue professionnelle</strong> adaptée (sobre, propre, confortable)</li>
+                    <li><strong>Arrivez 10 minutes en avance</strong></li>
+                </ul>
+            </div>
+
+            <div class="tips-box">
+                <h4>Pendant l'entretien :</h4>
+                <ul>
+                    <li><strong>Souriez</strong> et montrez votre enthousiasme</li>
+                    <li><strong>Regardez la personne dans les yeux</strong></li>
+                    <li><strong>Soignez votre langage</strong> (évitez le langage familier)</li>
+                    <li><strong>Éteignez votre téléphone</strong></li>
+                    <li><strong>Prenez le temps de réfléchir</strong> avant de répondre</li>
+                    <li><strong>Donnez des exemples concrets</strong> pour illustrer vos propos</li>
+                    <li><strong>Restez positif</strong>, même quand vous parlez de difficultés</li>
+                    <li><strong>Posez des questions</strong> sur la structure, l'équipe, les missions</li>
+                </ul>
+            </div>
+
+            <div class="tips-box">
+                <h4>Questions à poser au recruteur :</h4>
+                <ul>
+                    <li>Quel est le projet pédagogique de la structure ?</li>
+                    <li>Comment se compose l'équipe ?</li>
+                    <li>Quels seraient mes missions au quotidien ?</li>
+                    <li>Y a-t-il des possibilités de formation continue ?</li>
+                    <li>Quelles sont les prochaines étapes du recrutement ?</li>
+                </ul>
+            </div>
+
+            <div class="bad-answer">
+                <h4>❌ Erreurs à éviter absolument :</h4>
+                <p>• Arriver en retard sans prévenir<br>
+                • Critiquer vos anciens employeurs ou formations<br>
+                • Mentir sur vos compétences ou expériences<br>
+                • Parler uniquement de salaire dès le début<br>
+                • Montrer un désintérêt pour le projet pédagogique<br>
+                • Consulter votre téléphone pendant l'entretien<br>
+                • Mâcher du chewing-gum<br>
+                • Tutoyer le recruteur sans y être invité<br>
+                • Dire du mal des enfants ou des parents</p>
+            </div>
+
+            <div class="good-answer">
+                <h4>✅ Attitude gagnante :</h4>
+                <p><strong>MONTREZ :</strong> Votre passion pour le métier • Votre professionnalisme • Votre capacité d'adaptation • Votre envie d'apprendre • Votre respect des règles • Votre travail en équipe</p>
+                <p style="margin-top: 15px;"><strong>SOYEZ :</strong> Authentique • Honnête • Positif • À l'écoute • Bienveillant • Motivé</p>
+            </div>
+        </div>
+
+        <!-- SECTION QUESTIONS SUR LA STRUCTURE -->
+        <div class="section">
+            <h2 class="section-title">🏫 Questions à poser sur la structure</h2>
+            
+            <div class="intro-box">
+                <h3>💡 Pourquoi poser des questions ?</h3>
+                <p>Poser des questions montre votre intérêt pour la structure et vous aide à savoir si elle vous convient. C'est un dialogue, pas un interrogatoire !</p>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-motivation">À poser</span>
+                        <div class="question-text">Pouvez-vous me parler du projet pédagogique de la structure ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Elle montre que vous vous intéressez à la philosophie éducative de la structure. Vous pourrez ainsi savoir si leurs valeurs correspondent aux vôtres (Montessori, Pikler, accueil classique...).</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Quels types d'activités proposez-vous aux enfants ?</li>
+                            <li>Comment organisez-vous les périodes d'adaptation ?</li>
+                            <li>Quelle place donnez-vous à l'autonomie de l'enfant ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-motivation">À poser</span>
+                        <div class="question-text">Comment se compose l'équipe ? Combien d'enfants accueillez-vous ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Cela vous permet de connaître le taux d'encadrement et l'organisation de l'équipe. Vous saurez avec qui vous travaillerez et dans quelles conditions (taille des groupes, répartition par âge...).</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Quelle est l'ancienneté moyenne de l'équipe ?</li>
+                            <li>Y a-t-il des réunions d'équipe régulières ?</li>
+                            <li>Comment se passe la collaboration entre collègues ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-competence">À poser</span>
+                        <div class="question-text">Quelles seraient mes missions au quotidien ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Vous comprendrez concrètement ce qu'on attend de vous : changes, repas, activités, ménage, accueil des parents... Cela évite les mauvaises surprises et montre que vous voulez bien faire votre travail.</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Quelle sera ma tranche d'âge de référence ?</li>
+                            <li>Aurai-je des responsabilités particulières ?</li>
+                            <li>Comment s'organise une journée type ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-competence">À poser</span>
+                        <div class="question-text">Y a-t-il un accompagnement ou un tutorat prévu ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Surtout pour un stage ou une première expérience, cette question montre que vous êtes conscient(e) d'avoir besoin d'apprendre. Elle vous renseigne aussi sur le soutien que vous recevrez.</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Y a-t-il des formations proposées en interne ?</li>
+                            <li>Puis-je observer avant de pratiquer certains gestes ?</li>
+                            <li>À qui puis-je m'adresser si j'ai des questions ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-reflexion">À poser</span>
+                        <div class="question-text">Quels sont les horaires et le planning de travail ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Question pratique essentielle pour savoir si vous pouvez vous organiser (transport, vie personnelle...). Elle montre aussi que vous êtes sérieux et que vous vous projetez dans le poste.</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Y a-t-il un roulement d'équipe ?</li>
+                            <li>Les horaires sont-ils fixes ou variables ?</li>
+                            <li>La structure est-elle ouverte les mercredis/samedis ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="question-card" onclick="toggleAnswer(this)">
+                <div class="question-header">
+                    <div>
+                        <span class="category-badge badge-reflexion">À poser</span>
+                        <div class="question-text">Quelles sont les prochaines étapes du recrutement ?</div>
+                    </div>
+                    <span class="toggle-icon">▼</span>
+                </div>
+                <div class="answer-section">
+                    <div class="good-answer">
+                        <h4>✅ Pourquoi cette question est importante</h4>
+                        <p>Elle vous permet de savoir quand vous aurez une réponse et montre que vous êtes motivé(e) et organisé(e). C'est aussi une manière professionnelle de conclure l'entretien.</p>
+                    </div>
+                    <div class="tips-box">
+                        <h4>💡 Ce que vous pouvez demander en plus :</h4>
+                        <ul>
+                            <li>Y aura-t-il un deuxième entretien ?</li>
+                            <li>Quand pensez-vous prendre votre décision ?</li>
+                            <li>Puis-je vous recontacter si j'ai des questions ?</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bad-answer">
+                <h4>❌ Questions à éviter ou à poser avec précaution :</h4>
+                <p>• Parler du salaire dès le premier entretien (attendez qu'on vous en parle ou le deuxième entretien)<br>
+                • "C'est payé combien ?" (formulez plutôt : "Pourriez-vous me préciser les conditions salariales ?")<br>
+                • "Combien de jours de congés ?" avant même d'avoir parlé du poste<br>
+                • Questions trop personnelles sur les autres employés<br>
+                • "C'est dur de travailler ici ?" (négatif)<br>
+                • Ne poser AUCUNE question (montre un désintérêt)</p>
+            </div>
+
+            <div class="good-answer">
+                <h4>✅ L'attitude à avoir quand vous posez des questions :</h4>
+                <p>• Montrez de la curiosité et de l'intérêt sincère<br>
+                • Notez les réponses si nécessaire<br>
+                • Rebondissez sur les réponses du recruteur<br>
+                • Restez professionnel et poli<br>
+                • Ne monopolisez pas la parole avec trop de questions<br>
+                • 3 à 5 questions bien choisies suffisent !</p>
+            </div>
+        </div>
+
+        <!-- SECTION APRÈS L'ENTRETIEN -->
+        <div class="section">
+            <h2 class="section-title">📧 Après l'entretien</h2>
+            
+            <div class="tips-box">
+                <h4>Les bonnes pratiques :</h4>
+                <ul>
+                    <li><strong>Remerciez</strong> le recruteur pour le temps accordé</li>
+                    <li><strong>Envoyez un mail de remerciement</strong> dans les 24h si vous avez l'adresse</li>
+                    <li><strong>Notez</strong> les points importants discutés pendant l'entretien</li>
+                    <li><strong>Relancez poliment</strong> si vous n'avez pas de nouvelles après le délai annoncé</li>
+                    <li><strong>Analysez</strong> vos points forts et points à améliorer pour les prochains entretiens</li>
+                </ul>
+            </div>
+
+            <div class="good-answer">
+                <h4>✅ Exemple de mail de remerciement :</h4>
+                <p style="font-style: italic; line-height: 1.8;">
+                    Objet : Remerciements suite à notre entretien<br><br>
+                    Madame, Monsieur,<br><br>
+                    Je vous remercie pour l'entretien que vous m'avez accordé ce jour concernant [le poste/stage]. Cette rencontre a renforcé ma motivation à rejoindre votre structure. J'ai particulièrement apprécié découvrir votre projet pédagogique et l'ambiance de votre équipe.<br><br>
+                    Je reste à votre disposition pour tout complément d'information.<br><br>
+                    Cordialement,<br>
+                    [Votre nom]
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        function toggleAnswer(card) {
+            const answerSection = card.querySelector('.answer-section');
+            const isActive = card.classList.contains('active');
+            
+            // Fermer toutes les autres cartes
+            document.querySelectorAll('.question-card').forEach(c => {
+                c.classList.remove('active');
+                c.querySelector('.answer-section').classList.remove('active');
+            });
+            
+            // Ouvrir la carte cliquée si elle n'était pas déjà ouverte
+            if (!isActive) {
+                card.classList.add('active');
+                answerSection.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
